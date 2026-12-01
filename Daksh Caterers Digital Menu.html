@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daksh Caterers — Digital Menu</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F2',
+                        creamDark: '#F2ECE1',
+                        sage: {
+                            DEFAULT: '#4A6B53',
+                            light: '#60876B',
+                            dark: '#36503D',
+                            soft: '#EBF0EC'
+                        },
+                        gold: {
+                            DEFAULT: '#C58F4B',
+                            light: '#D9A766',
+                            dark: '#A47132',
+                            soft: '#F9F1E6'
+                        },
+                        charcoal: {
+                            DEFAULT: '#2B2B2B',
+                            muted: '#5A5A5A'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar Hiding for Horizontal Category Pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle Mandala Watermark Background */
+        .mandala-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%234A6B53' stroke-opacity='0.04' stroke-width='1'%3E%3Ccircle cx='60' cy='60' r='50'/%3E%3Ccircle cx='60' cy='60' r='38'/%3E%3Ccircle cx='60' cy='60' r='26'/%3E%3Ccircle cx='60' cy='60' r='14'/%3E%3Cpath d='M60 10 L65 25 L60 40 L55 25 Z M60 110 L65 95 L60 80 L55 95 Z M10 60 L25 65 L40 60 L25 55 Z M110 60 L95 65 L80 60 L95 55 Z'/%3E%3Cpath d='M24.6 24.6 L38.8 31.7 L45.9 45.9 L31.7 38.8 Z M95.4 95.4 L81.2 88.3 L74.1 74.1 L88.3 81.2 Z M95.4 24.6 L88.3 38.8 L74.1 45.9 L81.2 31.7 Z M24.6 95.4 L31.7 81.2 L45.9 74.1 L38.8 88.3 Z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Section Scroll Offset for Sticky Header */
+        section[id^="cat-"] {
+            scroll-margin-top: 148px;
+        }
+
+        /* Subtle Entrance Animation */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.45s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-cream text-charcoal font-sans mandala-bg antialiased selection:bg-sage selection:text-white pb-28">
+
+    <!-- Top Decorative Border -->
+    <div class="h-1.5 w-full bg-gradient-to-r from-sage via-gold to-sage"></div>
+
+    <!-- HERO / HEADER SECTION -->
+    <header class="relative overflow-hidden pt-7 pb-6 px-4 sm:px-6 text-center max-w-4xl mx-auto">
+        <!-- Decorative Corner Mandala SVG -->
+        <svg class="absolute -top-12 -left-12 w-44 h-44 text-sage/10 pointer-events-none" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="100" cy="100" r="85" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="100" r="65"/>
+            <circle cx="100" cy="100" r="45"/>
+            <path d="M100 15 C110 45, 110 45, 100 75 C90 45, 90 45, 100 15 Z"/>
+            <path d="M100 185 C110 155, 110 155, 100 125 C90 155, 90 155, 100 185 Z"/>
+            <path d="M15 100 C45 110, 45 110, 75 100 C45 90, 45 90, 15 100 Z"/>
+            <path d="M185 100 C155 110, 155 110, 125 100 C155 90, 155 90, 185 100 Z"/>
+        </svg>
+        <svg class="absolute -top-12 -right-12 w-44 h-44 text-gold/15 pointer-events-none" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="100" cy="100" r="85" stroke-dasharray="4 4"/>
+            <circle cx="100" cy="100" r="65"/>
+            <circle cx="100" cy="100" r="45"/>
+        </svg>
+
+        <!-- Custom Brand Emblem / Logo -->
+        <div class="inline-flex flex-col items-center justify-center mb-3 animate-fade-up">
+            <div class="w-24 h-24 rounded-full bg-white shadow-md border-2 border-gold/40 flex items-center justify-center p-2 relative">
+                <div class="absolute inset-1 rounded-full border border-sage/20"></div>
+                <!-- Custom SVG Logo: Flame + Leaf + Cloche -->
+                <svg class="w-16 h-16" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Warm Gold Aroma Flame -->
+                    <path d="M50 14C50 14 39 27 44 37C46.5 42 52 43 52 43C52 43 49 36 53 31C57 26 55 18 50 14Z" fill="#C58F4B"/>
+                    <path d="M56 21C56 21 63 29 59 37C57 41 53 42 53 42C53 42 56 36 54 31C52 27 56 21 56 21Z" fill="#D9A766"/>
+                    <!-- Sage Green Cloche Dome -->
+                    <path d="M22 65C22 49.536 34.536 37 50 37C65.464 37 78 49.536 78 65H22Z" fill="#4A6B53"/>
+                    <!-- Cloche Highlight -->
+                    <path d="M31 59C33 49 40 43 49 42" stroke="#FAF7F2" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.6"/>
+                    <!-- Gold Serving Platter Base -->
+                    <rect x="16" y="68" width="68" height="4.5" rx="2.25" fill="#C58F4B"/>
+                    <!-- Decorative Sage Laurel Leaves Under Platter -->
+                    <path d="M50 82C41 82 32 79 27 75C33 75 42 76 50 82Z" fill="#4A6B53"/>
+                    <path d="M50 82C59 82 68 79 73 75C67 75 58 76 50 82Z" fill="#4A6B53"/>
+                    <circle cx="50" cy="83" r="2.2" fill="#C58F4B"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Brand Name -->
+        <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-sage-dark uppercase">
+            Daksh Caterers
+        </h1>
+
+        <!-- Main Tagline -->
+        <p class="font-serif italic text-lg sm:text-xl text-gold-dark font-semibold mt-1.5">
+            “Ghar Jaisa Swaad, Har Bite Mein Pyaar!”
+        </p>
+
+        <!-- Sub-tagline -->
+        <p class="text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase text-charcoal-muted mt-2">
+            Fresh <span class="text-gold mx-1">•</span> Homemade <span class="text-gold mx-1">•</span> Delicious
+        </p>
+
+        <!-- Catchy Highlights Pill Row -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mt-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-soft text-sage-dark text-xs font-semibold border border-sage/20">
+                <span class="w-2 h-2 rounded-full bg-green-600"></span> 100% Pure Veg
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft text-gold-dark text-xs font-semibold border border-gold/25">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Freshly Made to Order
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-charcoal-muted text-xs font-medium border border-stone-200 shadow-2xs">
+                <i data-lucide="heart" class="w-3.5 h-3.5 text-rose-500 fill-rose-500"></i> Mumbai's Homestyle Kitchen
+            </span>
+        </div>
+    </header>
+
+    <!-- STICKY SEARCH, FILTER & CATEGORY NAVIGATION BAR -->
+    <div class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-y border-stone-200/80 shadow-xs">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-2.5 pb-2">
+            <!-- Search & Jain Filter Row -->
+            <div class="flex items-center gap-2">
+                <!-- Live Search Input -->
+                <div class="relative flex-1">
+                    <i data-lucide="search" class="w-4 h-4 text-charcoal-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search Poha, Pav Bhaji, Cheese, Maggi, Chai..."
+                        class="w-full pl-9 pr-8 py-2 bg-white border border-stone-200 rounded-xl text-sm text-charcoal placeholder:text-stone-400 focus:outline-none focus:border-sage focus:ring-2 focus:ring-sage/15 transition"
+                    >
+                    <button
+                        id="clearSearchBtn"
+                        aria-label="Clear search"
+                        class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-charcoal p-1"
+                    >
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Jain Only Toggle -->
+                <button
+                    id="jainToggleBtn"
+                    type="button"
+                    class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-stone-200 bg-white text-charcoal-muted hover:border-sage/50 transition select-none cursor-pointer"
+                >
+                    <span id="jainDot" class="w-2 h-2 rounded-full bg-stone-300 transition-colors"></span>
+                    <span>Jain Only</span>
+                </button>
+            </div>
+
+            <!-- Horizontal Scrolling Category Pills -->
+            <nav id="categoryNav" aria-label="Menu Categories" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 pb-1">
+                <!-- Populated dynamically via JS -->
+            </nav>
+        </div>
+    </div>
+
+    <!-- MAIN MENU CONTAINER -->
+    <main id="menuContainer" class="max-w-5xl mx-auto px-3 sm:px-6 pt-6 space-y-8">
+        <!-- Menu Sections rendered here via JS -->
+    </main>
+
+    <!-- EMPTY SEARCH STATE -->
+    <div id="emptyState" class="hidden max-w-md mx-auto text-center py-16 px-6">
+        <div class="w-16 h-16 rounded-full bg-sage-soft text-sage mx-auto flex items-center justify-center mb-4">
+            <i data-lucide="utensils-crossed" class="w-8 h-8"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-charcoal">No matching dishes found</h3>
+        <p class="text-sm text-charcoal-muted mt-1">Try searching for another item or clear your active filters.</p>
+        <button id="resetFiltersBtn" class="mt-4 px-5 py-2.5 bg-sage text-white text-sm font-semibold rounded-xl hover:bg-sage-dark transition">
+            Show Full Menu
+        </button>
+    </div>
+
+    <!-- FOOTER & CONTACT SECTION -->
+    <footer class="max-w-5xl mx-auto px-3 sm:px-6 mt-14">
+        <div class="bg-sage-dark text-cream rounded-3xl p-6 sm:p-8 shadow-lg relative overflow-hidden border border-gold/30">
+            <!-- Subtle Footer Mandala Accent -->
+            <div class="absolute -right-12 -bottom-12 w-56 h-56 rounded-full border border-cream/10 pointer-events-none"></div>
+            <div class="absolute -right-6 -bottom-6 w-40 h-40 rounded-full border border-gold/20 pointer-events-none"></div>
+
+            <div class="relative z-10 text-center max-w-2xl mx-auto">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-gold-light text-xs font-semibold tracking-wider uppercase mb-2">
+                    Catering & Daily Orders
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+                    Order with Daksh Caterers
+                </h2>
+                <p class="text-cream/80 text-sm mt-1.5">
+                    Tap any number below to call directly or message us on WhatsApp for quick orders & bulk catering inquiries.
+                </p>
+
+                <!-- Phone Numbers Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+                    <a href="tel:7977428713" class="flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl py-3 px-4 transition group">
+                        <div class="w-8 h-8 rounded-full bg-gold/20 text-gold-light flex items-center justify-center group-hover:scale-105 transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-[11px] uppercase tracking-wider text-cream/70 font-medium">Manoj</div>
+                            <div class="text-sm font-bold text-white">7977428713</div>
+                        </div>
+                    </a>
+
+                    <a href="tel:7738217418" class="flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl py-3 px-4 transition group">
+                        <div class="w-8 h-8 rounded-full bg-gold/20 text-gold-light flex items-center justify-center group-hover:scale-105 transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-[11px] uppercase tracking-wider text-cream/70 font-medium">Millin</div>
+                            <div class="text-sm font-bold text-white">7738217418</div>
+                        </div>
+                    </a>
+
+                    <a href="tel:9702907576" class="flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/15 border border-white/15 rounded-2xl py-3 px-4 transition group">
+                        <div class="w-8 h-8 rounded-full bg-gold/20 text-gold-light flex items-center justify-center group-hover:scale-105 transition">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="text-[11px] uppercase tracking-wider text-cream/70 font-medium">Daksh</div>
+                            <div class="text-sm font-bold text-white">9702907576</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- WhatsApp & Instagram CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4">
+                    <a
+                        href="https://wa.me/919321537030?text=Hello%20Daksh%20Caterers!%20I%20would%20like%20to%20place%20an%20order."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-md transition"
+                    >
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>WhatsApp Orders: 9321537030</span>
+                    </a>
+
+                    <a
+                        href="https://instagram.com/Daksh_Caterers"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/12 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm px-6 py-3.5 rounded-2xl transition"
+                    >
+                        <i data-lucide="instagram" class="w-4 h-4 text-gold-light"></i>
+                        <span>@Daksh_Caterers</span>
+                    </a>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-white/15">
+                    <p class="font-serif italic text-base sm:text-lg text-gold-light">
+                        “Thank you for supporting our homestyle kitchen!”
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ORDER SUMMARY BAR (Appears when items are added) -->
+    <div id="floatingCartBar" class="fixed bottom-4 left-3 right-3 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-40 transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+        <button
+            id="openOrderDrawerBtn"
+            type="button"
+            class="w-full bg-sage-dark hover:bg-sage text-white rounded-2xl p-3.5 shadow-xl border border-gold/40 flex items-center justify-between cursor-pointer transition"
+        >
+            <div class="flex items-center gap-3">
+                <span id="cartBadgeCount" class="w-8 h-8 rounded-xl bg-gold text-white font-bold text-sm flex items-center justify-center shadow-xs">
+                    0
+                </span>
+                <div class="text-left">
+                    <div class="text-xs text-cream/80 font-medium">Your Order Estimate</div>
+                    <div id="cartTotalPreview" class="text-base font-bold text-white">₹0</div>
+                </div>
+            </div>
+            <div class="inline-flex items-center gap-1.5 bg-white/15 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold">
+                <span>View & Order</span>
+                <i data-lucide="chevron-up" class="w-4 h-4"></i>
+            </div>
+        </button>
+    </div>
+
+    <!-- INTERACTIVE ORDER ESTIMATE DRAWER MODAL -->
+    <div id="orderDrawerBackdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-200">
+        <div id="orderDrawerPanel" class="fixed bottom-0 left-0 right-0 sm:left-1/2 sm:-translate-x-1/2 sm:bottom-6 sm:max-w-lg w-full bg-cream rounded-t-3xl sm:rounded-3xl shadow-2xl border border-stone-200 max-h-[85vh] flex flex-col transform translate-y-full transition-transform duration-300">
+            <!-- Drawer Header -->
+            <div class="p-5 border-b border-stone-200 flex items-center justify-between bg-white rounded-t-3xl">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-sage-dark">Your Order Summary</h3>
+                    <p class="text-xs text-charcoal-muted">Review items & send directly to Daksh Caterers</p>
+                </div>
+                <button id="closeOrderDrawerBtn" class="p-2 rounded-full bg-stone-100 hover:bg-stone-200 text-charcoal transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Item List -->
+            <div id="cartItemsList" class="p-5 overflow-y-auto space-y-3 flex-1">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Customer Name & Notes (Optional) -->
+            <div class="px-5 pt-2 pb-3 bg-creamDark/60 border-t border-stone-200 space-y-2">
+                <input
+                    type="text"
+                    id="customerNameInput"
+                    placeholder="Your Name / Flat or Office No. (Optional)"
+                    class="w-full px-3.5 py-2 bg-white border border-stone-200 rounded-xl text-sm focus:outline-none focus:border-sage"
+                >
+            </div>
+
+            <!-- Drawer Footer & WhatsApp Send -->
+            <div class="p-5 bg-white border-t border-stone-200 rounded-b-3xl space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-charcoal-muted">Estimated Total</span>
+                    <span id="drawerTotalAmount" class="font-serif text-2xl font-extrabold text-sage-dark">₹0</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button
+                        id="clearCartBtn"
+                        type="button"
+                        class="px-4 py-3.5 rounded-2xl border border-stone-200 text-charcoal-muted hover:bg-stone-100 text-sm font-semibold transition"
+                    >
+                        Clear
+                    </button>
+                    <button
+                        id="sendWhatsappOrderBtn"
+                        type="button"
+                        class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm py-3.5 px-5 rounded-2xl shadow-md transition cursor-pointer"
+                    >
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>Send Order on WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MENU DATA & INTERACTIVE APPLICATION LOGIC -->
+    <script>
+        // Complete 19-Section Hyper-Organized Menu Dataset for Daksh Caterers
+        const MENU_SECTIONS = [
+            {
+                id: "cat-1",
+                number: "01",
+                title: "Breakfast Specials",
+                tagline: "A Happy Start to Your Day",
+                icon: "sunrise",
+                items: [
+                    { id: "1-1", name: "Kanda Poha", price: 40 },
+                    { id: "1-2", name: "Batata Poha", price: 50 },
+                    { id: "1-3", name: "Vegetable Poha", price: 60 },
+                    { id: "1-4", name: "Upma", price: 50, isJain: true }
+                ]
+            },
+            {
+                id: "cat-2",
+                number: "02",
+                title: "Gujarati Ghar Ka Swad",
+                tagline: "A Taste of Tradition",
+                icon: "award",
+                items: [
+                    { id: "2-1", name: "Thepla (5 pcs)", price: 75, isJain: true },
+                    { id: "2-2", name: "Khichu", price: 65, isJain: true },
+                    { id: "2-3", name: "Handvo", price: 50, isJain: true },
+                    { id: "2-4", name: "Khaman Dhokla (Half kg)", price: 350, isJain: true },
+                    { id: "2-5", name: "White Dhokla", price: 60, isJain: true }
+                ]
+            },
+            {
+                id: "cat-3",
+                number: "03",
+                title: "Mumbai Street-Food Stop",
+                tagline: "Mumbai's Favourite Flavours",
+                icon: "flame",
+                items: [
+                    { id: "3-1", name: "Vada Pav", price: 20 },
+                    { id: "3-2", name: "Vada", price: 17 },
+                    { id: "3-3", name: "Misal Pav", price: 50 },
+                    { id: "3-4", name: "Dahi Vada", price: 70 }
+                ]
+            },
+            {
+                id: "cat-4",
+                number: "04",
+                title: "Bhaji & Pakoda Gully",
+                tagline: "Crispy, Fresh & Full of Flavour",
+                icon: "sparkles",
+                items: [
+                    { id: "4-1", name: "Mix Pakoda", price: 50 },
+                    { id: "4-2", name: "Onion Bhaji", price: 40 },
+                    { id: "4-3", name: "Potato Bhaji", price: 30 },
+                    { id: "4-4", name: "Palak Bhaji", price: 40, isJain: true },
+                    { id: "4-5", name: "Mirchi Bhaji with Filling", price: 20, unit: "piece" }
+                ]
+            },
+            {
+                id: "cat-5",
+                number: "05",
+                title: "Pav Bhaji House",
+                tagline: "A Buttery Street-Food Classic",
+                icon: "utensils",
+                items: [
+                    { id: "5-1", name: "Pav Bhaji", price: 150 },
+                    { id: "5-2", name: "Cheese Pav Bhaji", price: 180 },
+                    { id: "5-3", name: "Extra Plain Pav", price: 5, unit: "piece", isJain: true },
+                    { id: "5-4", name: "Extra Butter Pav", price: 10, unit: "piece", isJain: true },
+                    { id: "5-5", name: "Extra Masala Pav", price: 15 }
+                ]
+            },
+            {
+                id: "cat-6",
+                number: "06",
+                title: "Jain Favourites",
+                tagline: "Simple, Delicious Jain Choices",
+                icon: "leaf",
+                isJainSection: true,
+                items: [
+                    { id: "6-1", name: "Jain Vada", price: 17, isJain: true },
+                    { id: "6-2", name: "Jain Vada Pav", price: 20, isJain: true },
+                    { id: "6-3", name: "Jain Pav Bhaji", price: 150, isJain: true },
+                    { id: "6-4", name: "Cheese Jain Pav Bhaji", price: 180, isJain: true }
+                ]
+            },
+            {
+                id: "cat-7",
+                number: "07",
+                title: "Dosa & Uttapam Station",
+                tagline: "South Indian Comfort, Made Fresh",
+                icon: "disc",
+                items: [
+                    { id: "7-1", name: "Onion Uttapa", price: 50 },
+                    { id: "7-2", name: "Tomato Uttapa", price: 50, isJain: true },
+                    { id: "7-3", name: "Onion Tomato Uttapa", price: 60 },
+                    { id: "7-4", name: "Rava Sada Dosa", price: 50, isJain: true },
+                    { id: "7-5", name: "Ghee Rava Sada Dosa", price: 50, isJain: true },
+                    { id: "7-6", name: "Rava Plain Cheese Dosa", price: 65, isJain: true },
+                    { id: "7-7", name: "Rava Masala Dosa", price: 80 },
+                    { id: "7-8", name: "Ghee Rava Masala Dosa", price: 80 },
+                    { id: "7-9", name: "Idli with Coconut Chutney", price: 50, isJain: true }
+                ]
+            },
+            {
+                id: "cat-8",
+                number: "08",
+                title: "Toast & Sandwich Studio",
+                tagline: "Toasted Goodness in Every Bite",
+                icon: "layers",
+                items: [
+                    { id: "8-1", name: "Sandwich", price: 45 },
+                    { id: "8-2", name: "Vegetable Toast Sandwich", price: 50 },
+                    { id: "8-3", name: "Bread Butter", price: 25, isJain: true },
+                    { id: "8-4", name: "Bun Maska Pav", price: 30, isJain: true },
+                    { id: "8-5", name: "Jam Butter Bread", price: 35, isJain: true },
+                    { id: "8-6", name: "Bread Butter Toast", price: 25, isJain: true },
+                    { id: "8-7", name: "Jam Bread Butter Toast", price: 35, isJain: true },
+                    { id: "8-8", name: "Avocado Toast", price: 90, isJain: true },
+                    { id: "8-9", name: "Avocado Cheese Toast", price: 100, isJain: true },
+                    { id: "8-10", name: "Cheese Bread Butter", price: 35, isJain: true },
+                    { id: "8-11", name: "Roasted Cheese Bread Butter", price: 35, isJain: true },
+                    { id: "8-12", name: "Bread Pizza", price: 70, unit: "piece" }
+                ]
+            },
+            {
+                id: "cat-9",
+                number: "09",
+                title: "Quick Bites & Burger Bar",
+                tagline: "Big Flavours, Happy Cravings",
+                icon: "sandwich",
+                items: [
+                    { id: "9-1", name: "Aloo Butter Slice", price: 40 },
+                    { id: "9-2", name: "Cheese Aloo Butter Slice", price: 50 },
+                    { id: "9-3", name: "Aloo Tikki Burger", price: 60 },
+                    { id: "9-4", name: "Cheese Aloo Tikki Burger", price: 70 },
+                    { id: "9-5", name: "Tandoori Aloo Tikki Burger", price: 70 },
+                    { id: "9-6", name: "Tandoori Cheese Aloo Tikki Burger", price: 80 },
+                    { id: "9-7", name: "Tandoori Peri Peri Aloo Tikki Burger", price: 80 },
+                    { id: "9-8", name: "Tandoori Cheese Peri Peri Aloo Tikki Burger", price: 90 }
+                ]
+            },
+            {
+                id: "cat-10",
+                number: "10",
+                title: "Corn & Chatpata Corner",
+                tagline: "A Little Spice, A Lot of Happiness",
+                icon: "sun",
+                items: [
+                    { id: "10-1", name: "Plain Butter Corn", price: 50, isJain: true },
+                    { id: "10-2", name: "Cheese Butter Corn", price: 70, isJain: true },
+                    { id: "10-3", name: "Tandoori Peri Peri Corn", price: 90 },
+                    { id: "10-4", name: "Tandoori Peri Peri Cheese Corn", price: 110 },
+                    { id: "10-5", name: "Roasted Corn Bhutta", price: 70, isJain: true }
+                ]
+            },
+            {
+                id: "cat-11",
+                number: "11",
+                title: "Noodles, Maggi & Pasta Kitchen",
+                tagline: "For Your Indo-Chinese Cravings",
+                icon: "soup",
+                items: [
+                    { id: "11-1", name: "Hakka Noodles", price: 125 },
+                    { id: "11-2", name: "Masala Noodles", price: 150 },
+                    { id: "11-3", name: "Plain Maggi", price: 40 },
+                    { id: "11-4", name: "Garlic Coriander Maggi", price: 70 },
+                    { id: "11-5", name: "Cheese Maggi", price: 50 },
+                    { id: "11-6", name: "Vegetable Maggi", price: 60 },
+                    { id: "11-7", name: "Vegetable Cheese Maggi", price: 60 },
+                    { id: "11-8", name: "Masala Pasta", price: 90 },
+                    { id: "11-9", name: "White Sauce Pasta", price: 120 },
+                    { id: "11-10", name: "Pink Sauce Pasta", price: 120 }
+                ]
+            },
+            {
+                id: "cat-12",
+                number: "12",
+                title: "Veg Omelette Corner",
+                tagline: "A Homestyle Savoury Treat",
+                icon: "circle-dot",
+                items: [
+                    { id: "12-1", name: "Veg Omelette", price: 60 },
+                    { id: "12-2", name: "Veg Omelette with Bread", price: 80 }
+                ]
+            },
+            {
+                id: "cat-13",
+                number: "13",
+                title: "Homestyle Meals & Combos",
+                tagline: "Complete Wholesome Thalis & Combos",
+                icon: "chef-hat",
+                items: [
+                    { id: "13-1", name: "Veg Lunch (1 Bhaji, 4 Chapati, Dal, Rice, Papad & Achar)", price: 70 },
+                    { id: "13-2", name: "Chole Puri", price: 100 },
+                    { id: "13-3", name: "Khichdi Kadhi Combo", price: 130, isJain: true }
+                ]
+            },
+            {
+                id: "cat-14",
+                number: "14",
+                title: "Ghar Ki Sabzi Corner",
+                tagline: "Rich, Homestyle Curries & Gravies",
+                icon: "cooking-pot",
+                items: [
+                    { id: "14-1", name: "Veg Kolhapuri", price: 100 },
+                    { id: "14-2", name: "Veg Paneer Tikka", price: 120 },
+                    { id: "14-3", name: "Aloo Matar Methi", price: 80 },
+                    { id: "14-4", name: "Palak Paneer", price: 100 },
+                    { id: "14-5", name: "Bhindi Masala", price: 80 }
+                ]
+            },
+            {
+                id: "cat-15",
+                number: "15",
+                title: "Dal, Kadhi & Khichdi Kitchen",
+                tagline: "Soul-Warming Comfort Bowls",
+                icon: "bowl-food",
+                items: [
+                    { id: "15-1", name: "Dal", price: 70, isJain: true },
+                    { id: "15-2", name: "Dal Tadka", price: 80 },
+                    { id: "15-3", name: "Dahi Kadhi", price: 90, isJain: true },
+                    { id: "15-4", name: "Moong Khichdi", price: 50, isJain: true },
+                    { id: "15-5", name: "Dal Khichdi", price: 110, isJain: true }
+                ]
+            },
+            {
+                id: "cat-16",
+                number: "16",
+                title: "Rice & Pulao Corner",
+                tagline: "Fragrant & Flavourful Rice Varieties",
+                icon: "wheat",
+                items: [
+                    { id: "16-1", name: "Plain Rice", price: 50, isJain: true },
+                    { id: "16-2", name: "Jeera Rice", price: 55, isJain: true },
+                    { id: "16-3", name: "Green Peas Pulao", price: 60, isJain: true },
+                    { id: "16-4", name: "White Rice Vegetable Pulao", price: 70 },
+                    { id: "16-5", name: "Curd Masala Rice", price: 60, isJain: true },
+                    { id: "16-6", name: "Vegetable Rice", price: 70 }
+                ]
+            },
+            {
+                id: "cat-17",
+                number: "17",
+                title: "Roti & Paratha Bar",
+                tagline: "Fresh Off the Tawa",
+                icon: "disc-2",
+                items: [
+                    { id: "17-1", name: "Plain Roti", price: 8, isJain: true },
+                    { id: "17-2", name: "Ghee Roti", price: 10, isJain: true },
+                    { id: "17-3", name: "Paratha", price: 10, isJain: true },
+                    { id: "17-4", name: "Aloo Paratha", price: 50 },
+                    { id: "17-5", name: "Porotta", price: 60, isJain: true },
+                    { id: "17-6", name: "Lachha Paratha", price: 70, isJain: true },
+                    { id: "17-7", name: "Paneer Paratha", price: 70, isJain: true },
+                    { id: "17-8", name: "Cheese Aloo Paratha", price: 70 },
+                    { id: "17-9", name: "Cheese Paneer Paratha", price: 90, isJain: true }
+                ]
+            },
+            {
+                id: "cat-18",
+                number: "18",
+                title: "Hot Chai & Coffee Corner",
+                tagline: "Warm Sips for Every Mood",
+                icon: "coffee",
+                items: [
+                    { id: "18-1", name: "Tea", price: 20, isJain: true },
+                    { id: "18-2", name: "Ginger Tea", price: 20 },
+                    { id: "18-3", name: "Lemongrass Tea", price: 25, isJain: true },
+                    { id: "18-4", name: "Elaichi Tea", price: 20, isJain: true },
+                    { id: "18-5", name: "Ginger Elaichi Tea", price: 25 },
+                    { id: "18-6", name: "Masala Tea", price: 30, isJain: true },
+                    { id: "18-7", name: "Black Tea", price: 20, isJain: true },
+                    { id: "18-8", name: "Coffee", price: 20, isJain: true },
+                    { id: "18-9", name: "Black Coffee", price: 20, isJain: true },
+                    { id: "18-10", name: "Badam Milk", price: 25, isJain: true },
+                    { id: "18-11", name: "Bournvita", price: 20, isJain: true },
+                    { id: "18-12", name: "Boost", price: 25, isJain: true }
+                ]
+            },
+            {
+                id: "cat-19",
+                number: "19",
+                title: "Coolers, Shakes & Refreshment Corner",
+                tagline: "Chilled, Creamy & Refreshing",
+                icon: "cup-soda",
+                items: [
+                    { id: "19-1", name: "Nimbu Pani", price: 30, isJain: true },
+                    { id: "19-2", name: "Plain Buttermilk", price: 30, isJain: true },
+                    { id: "19-3", name: "Phudina Buttermilk", price: 40, isJain: true },
+                    { id: "19-4", name: "Cold Coffee", price: 70, isJain: true },
+                    { id: "19-5", name: "Chocolate Cold Coffee", price: 80, isJain: true },
+                    { id: "19-6", name: "Oreo Shake", price: 60, isJain: true },
+                    { id: "19-7", name: "Chocolate Shake", price: 60, isJain: true },
+                    { id: "19-8", name: "KitKat Shake", price: 70, isJain: true }
+                ]
+            }
+        ];
+
+        // Application State
+        const state = {
+            searchQuery: "",
+            jainOnly: false,
+            activeCategory: "cat-1",
+            cart: {} // { itemId: { item, qty } }
+        };
+
+        // DOM Elements
+        const categoryNav = document.getElementById("categoryNav");
+        const menuContainer = document.getElementById("menuContainer");
+        const emptyState = document.getElementById("emptyState");
+        const searchInput = document.getElementById("searchInput");
+        const clearSearchBtn = document.getElementById("clearSearchBtn");
+        const jainToggleBtn = document.getElementById("jainToggleBtn");
+        const jainDot = document.getElementById("jainDot");
+        const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+
+        // Cart & Drawer Elements
+        const floatingCartBar = document.getElementById("floatingCartBar");
+        const cartBadgeCount = document.getElementById("cartBadgeCount");
+        const cartTotalPreview = document.getElementById("cartTotalPreview");
+        const openOrderDrawerBtn = document.getElementById("openOrderDrawerBtn");
+        const closeOrderDrawerBtn = document.getElementById("closeOrderDrawerBtn");
+        const orderDrawerBackdrop = document.getElementById("orderDrawerBackdrop");
+        const orderDrawerPanel = document.getElementById("orderDrawerPanel");
+        const cartItemsList = document.getElementById("cartItemsList");
+        const drawerTotalAmount = document.getElementById("drawerTotalAmount");
+        const clearCartBtn = document.getElementById("clearCartBtn");
+        const sendWhatsappOrderBtn = document.getElementById("sendWhatsappOrderBtn");
+        const customerNameInput = document.getElementById("customerNameInput");
+
+        // Helper: Find Item by ID
+        function getItemById(id) {
+            for (const section of MENU_SECTIONS) {
+                const found = section.items.find(item => item.id === id);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        // Render Category Navigation Pills
+        function renderCategoryPills(visibleSections) {
+            categoryNav.innerHTML = visibleSections.map(sec => {
+                const isActive = state.activeCategory === sec.id;
+                return `
+                    <a
+                        href="#${sec.id}"
+                        data-cat-link="${sec.id}"
+                        class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 border ${
+                            isActive
+                                ? "bg-sage text-white border-sage shadow-xs"
+                                : "bg-white text-charcoal-muted border-stone-200 hover:border-sage/40 hover:text-sage-dark"
+                        }"
+                    >
+                        ${sec.title}
+                    </a>
+                `;
+            }).join("");
+        }
+
+        // Render Menu Sections & Cards
+        function renderMenu() {
+            const query = state.searchQuery.trim().toLowerCase();
+            let totalVisibleItems = 0;
+            const visibleSections = [];
+
+            const sectionsHTML = MENU_SECTIONS.map(section => {
+                // Filter items inside section
+                const filteredItems = section.items.filter(item => {
+                    const matchesJain = !state.jainOnly || item.isJain === true;
+                    const matchesSearch =
+                        !query ||
+                        item.name.toLowerCase().includes(query) ||
+                        section.title.toLowerCase().includes(query);
+                    return matchesJain && matchesSearch;
+                });
+
+                if (filteredItems.length === 0) return "";
+
+                visibleSections.push(section);
+                totalVisibleItems += filteredItems.length;
+
+                const itemsHTML = filteredItems.map(item => {
+                    const qty = state.cart[item.id]?.qty || 0;
+                    return `
+                        <div class="group bg-white rounded-2xl p-3.5 sm:p-4 border border-stone-200/80 hover:border-gold/50 shadow-2xs hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <!-- Pure Veg Symbol -->
+                                    <span class="w-4 h-4 rounded-xs border border-green-700 flex items-center justify-center shrink-0" title="100% Pure Veg">
+                                        <span class="w-2 h-2 rounded-full bg-green-700"></span>
+                                    </span>
+                                    <h3 class="font-semibold text-sm sm:text-base text-charcoal leading-snug">
+                                        ${item.name}
+                                    </h3>
+                                    ${item.isJain ? `
+                                        <span class="px-2 py-0.5 rounded-full bg-sage-soft text-sage-dark text-[10px] font-bold uppercase tracking-wider">
+                                            Jain
+                                        </span>
+                                    ` : ""}
+                                </div>
+                                <div class="mt-1.5 flex items-baseline gap-1">
+                                    <span class="font-bold text-base sm:text-lg text-sage-dark">₹${item.price}</span>
+                                    ${item.unit ? `<span class="text-xs text-charcoal-muted font-medium">/ ${item.unit}</span>` : ""}
+                                </div>
+                            </div>
+
+                            <!-- Add / Quantity Stepper Controls -->
+                            <div class="shrink-0">
+                                ${qty === 0 ? `
+                                    <button
+                                        type="button"
+                                        onclick="updateCart('${item.id}', 1)"
+                                        class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-cream hover:bg-sage text-sage-dark hover:text-white border border-sage/30 hover:border-sage text-xs sm:text-sm font-bold transition cursor-pointer"
+                                    >
+                                        <span>Add</span>
+                                        <span class="text-base leading-none">+</span>
+                                    </button>
+                                ` : `
+                                    <div class="inline-flex items-center bg-sage text-white rounded-xl overflow-hidden shadow-xs">
+                                        <button
+                                            type="button"
+                                            onclick="updateCart('${item.id}', -1)"
+                                            aria-label="Decrease quantity"
+                                            class="px-2.5 py-1.5 hover:bg-sage-dark font-bold text-sm transition cursor-pointer"
+                                        >−</button>
+                                        <span class="px-2.5 py-1.5 text-xs sm:text-sm font-bold min-w-[28px] text-center bg-sage-dark/40">
+                                            ${qty}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onclick="updateCart('${item.id}', 1)"
+                                            aria-label="Increase quantity"
+                                            class="px-2.5 py-1.5 hover:bg-sage-dark font-bold text-sm transition cursor-pointer"
+                                        >+</button>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                return `
+                    <section id="${section.id}" class="animate-fade-up">
+                        <!-- Section Header Banner -->
+                        <div class="bg-gradient-to-r from-sage-soft via-white to-gold-soft rounded-2xl p-4 sm:p-5 border border-sage/20 mb-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-sage text-white flex items-center justify-center shrink-0 shadow-xs">
+                                    <i data-lucide="${section.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[11px] font-bold tracking-widest uppercase text-gold-dark">
+                                            Section ${section.number}
+                                        </span>
+                                    </div>
+                                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-sage-dark leading-tight">
+                                        ${section.title}
+                                    </h2>
+                                </div>
+                            </div>
+                            <p class="font-serif italic text-xs sm:text-sm text-gold-dark font-semibold sm:text-right">
+                                * ${section.tagline} *
+                            </p>
+                        </div>
+
+                        <!-- Responsive 2-Column Item Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${itemsHTML}
+                        </div>
+                    </section>
+                `;
+            }).join("");
+
+            if (totalVisibleItems === 0) {
+                menuContainer.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                categoryNav.innerHTML = "";
+            } else {
+                emptyState.classList.add("hidden");
+                menuContainer.innerHTML = sectionsHTML;
+                if (!visibleSections.some(s => s.id === state.activeCategory)) {
+                    state.activeCategory = visibleSections[0].id;
+                }
+                renderCategoryPills(visibleSections);
+            }
+
+            // Re-initialize Lucide icons for newly rendered HTML
+            lucide.createIcons();
+            observeSections();
+        }
+
+        // Cart Management
+        window.updateCart = function(itemId, delta) {
+            const item = getItemById(itemId);
+            if (!item) return;
+
+            const currentQty = state.cart[itemId]?.qty || 0;
+            const nextQty = currentQty + delta;
+
+            if (nextQty <= 0) {
+                delete state.cart[itemId];
+            } else {
+                state.cart[itemId] = { item, qty: nextQty };
+            }
+
+            renderMenu();
+            updateCartUI();
+        };
+
+        function updateCartUI() {
+            const entries = Object.values(state.cart);
+            const totalItems = entries.reduce((sum, entry) => sum + entry.qty, 0);
+            const totalPrice = entries.reduce((sum, entry) => sum + entry.item.price * entry.qty, 0);
+
+            cartBadgeCount.textContent = totalItems;
+            cartTotalPreview.textContent = `₹${totalPrice}`;
+            drawerTotalAmount.textContent = `₹${totalPrice}`;
+
+            if (totalItems > 0) {
+                floatingCartBar.classList.remove("translate-y-28", "opacity-0", "pointer-events-none");
+            } else {
+                floatingCartBar.classList.add("translate-y-28", "opacity-0", "pointer-events-none");
+                closeOrderDrawer();
+            }
+
+            // Render Drawer Items
+            if (entries.length === 0) {
+                cartItemsList.innerHTML = `
+                    <div class="text-center py-8 text-charcoal-muted text-sm">
+                        Your order list is empty. Add delicious dishes from the menu!
+                    </div>
+                `;
+            } else {
+                cartItemsList.innerHTML = entries.map(({ item, qty }) => `
+                    <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-stone-200">
+                        <div class="min-w-0 flex-1">
+                            <div class="font-semibold text-sm text-charcoal truncate">${item.name}</div>
+                            <div class="text-xs text-charcoal-muted">₹${item.price} × ${qty} = <span class="font-bold text-sage-dark">₹${item.price * qty}</span></div>
+                        </div>
+                        <div class="inline-flex items-center bg-sage-soft text-sage-dark rounded-xl border border-sage/20 overflow-hidden shrink-0">
+                            <button type="button" onclick="updateCart('${item.id}', -1)" class="px-2.5 py-1 hover:bg-sage hover:text-white font-bold text-sm transition cursor-pointer">−</button>
+                            <span class="px-2.5 py-1 text-xs font-bold">${qty}</span>
+                            <button type="button" onclick="updateCart('${item.id}', 1)" class="px-2.5 py-1 hover:bg-sage hover:text-white font-bold text-sm transition cursor-pointer">+</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+        }
+
+        // Drawer Open / Close Handlers
+        function openOrderDrawer() {
+            orderDrawerBackdrop.classList.remove("hidden");
+            requestAnimationFrame(() => {
+                orderDrawerBackdrop.classList.remove("opacity-0");
+                orderDrawerPanel.classList.remove("translate-y-full");
+            });
+        }
+
+        function closeOrderDrawer() {
+            orderDrawerBackdrop.classList.add("opacity-0");
+            orderDrawerPanel.classList.add("translate-y-full");
+            setTimeout(() => {
+                orderDrawerBackdrop.classList.add("hidden");
+            }, 250);
+        }
+
+        openOrderDrawerBtn.addEventListener("click", openOrderDrawer);
+        closeOrderDrawerBtn.addEventListener("click", closeOrderDrawer);
+        orderDrawerBackdrop.addEventListener("click", (e) => {
+            if (e.target === orderDrawerBackdrop) closeOrderDrawer();
+        });
+
+        clearCartBtn.addEventListener("click", () => {
+            state.cart = {};
+            renderMenu();
+            updateCartUI();
+        });
+
+        // Build & Send Formatted WhatsApp Order Message
+        sendWhatsappOrderBtn.addEventListener("click", () => {
+            const entries = Object.values(state.cart);
+            if (entries.length === 0) return;
+
+            const customerName = customerNameInput.value.trim();
+            let total = 0;
+            const lines = [
+                "*New Order — Daksh Caterers*",
+                customerName ? `Customer: ${customerName}` : "",
+                "------------------------"
+            ].filter(Boolean);
+
+            entries.forEach(({ item, qty }, index) => {
+                const sub = item.price * qty;
+                total += sub;
+                lines.push(`${index + 1}. ${item.name} x${qty} = ₹${sub}`);
+            });
+
+            lines.push("------------------------");
+            lines.push(`*Estimated Total: ₹${total}*`);
+            lines.push("Please confirm availability & preparation time. Thank you!");
+
+            const message = encodeURIComponent(lines.join("\n"));
+            window.open(`https://wa.me/919321537030?text=${message}`, "_blank", "noopener,noreferrer");
+        });
+
+        // Search & Filter Event Listeners
+        searchInput.addEventListener("input", (e) => {
+            state.searchQuery = e.target.value;
+            clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
+            renderMenu();
+        });
+
+        clearSearchBtn.addEventListener("click", () => {
+            state.searchQuery = "";
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            renderMenu();
+        });
+
+        jainToggleBtn.addEventListener("click", () => {
+            state.jainOnly = !state.jainOnly;
+            if (state.jainOnly) {
+                jainToggleBtn.classList.remove("bg-white", "text-charcoal-muted", "border-stone-200");
+                jainToggleBtn.classList.add("bg-sage", "text-white", "border-sage");
+                jainDot.classList.remove("bg-stone-300");
+                jainDot.classList.add("bg-gold-light");
+            } else {
+                jainToggleBtn.classList.add("bg-white", "text-charcoal-muted", "border-stone-200");
+                jainToggleBtn.classList.remove("bg-sage", "text-white", "border-sage");
+                jainDot.classList.add("bg-stone-300");
+                jainDot.classList.remove("bg-gold-light");
+            }
+            renderMenu();
+        });
+
+        resetFiltersBtn.addEventListener("click", () => {
+            state.searchQuery = "";
+            state.jainOnly = false;
+            searchInput.value = "";
+            clearSearchBtn.classList.add("hidden");
+            jainToggleBtn.classList.add("bg-white", "text-charcoal-muted", "border-stone-200");
+            jainToggleBtn.classList.remove("bg-sage", "text-white", "border-sage");
+            jainDot.classList.add("bg-stone-300");
+            jainDot.classList.remove("bg-gold-light");
+            renderMenu();
+        });
+
+        // Scrollspy: Highlight Active Category Pill as User Scrolls
+        let sectionObserver = null;
+        function observeSections() {
+            if (sectionObserver) sectionObserver.disconnect();
+
+            const sections = document.querySelectorAll('section[id^="cat-"]');
+            sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        state.activeCategory = id;
+
+                        // Update pill styling without full re-render
+                        document.querySelectorAll('[data-cat-link]').forEach(pill => {
+                            const isMatch = pill.getAttribute('data-cat-link') === id;
+                            if (isMatch) {
+                                pill.classList.remove("bg-white", "text-charcoal-muted", "border-stone-200");
+                                pill.classList.add("bg-sage", "text-white", "border-sage", "shadow-xs");
+                                pill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                            } else {
+                                pill.classList.add("bg-white", "text-charcoal-muted", "border-stone-200");
+                                pill.classList.remove("bg-sage", "text-white", "border-sage", "shadow-xs");
+                            }
+                        });
+                    }
+                });
+            }, {
+                rootMargin: "-155px 0px -65% 0px",
+                threshold: 0
+            });
+
+            sections.forEach(sec => sectionObserver.observe(sec));
+        }
+
+        // Initial Boot
+        renderMenu();
+        updateCartUI();
+    </script>
+</body>
+</html>
